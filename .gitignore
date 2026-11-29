@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+out_mnist/
+out_cifar/
+paper_experiments/results/
+paper_experiments/report/
+paper_experiments/slurm/logs/

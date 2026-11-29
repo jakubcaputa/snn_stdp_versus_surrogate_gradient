@@ -1,0 +1,76 @@
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_128 --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_128 --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_128 --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_128 --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_128 --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch fc --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch fc --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch fc --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch fc --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch fc --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_64 --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_64 --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_64 --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_64 --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_64 --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_128 --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_128 --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_128 --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_128 --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv_local_128 --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv2_local --tag kwta --seeds 42 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv2_local --tag kwta --seeds 123 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv2_local --tag kwta --seeds 777 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv2_local --tag kwta --seeds 1000 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset mnist --arch conv2_local --tag kwta --seeds 2025 --epochs 50 --kwta
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr0.3 --seeds 42 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr0.3 --seeds 123 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr0.3 --seeds 777 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr1 --seeds 42 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr1 --seeds 123 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr1 --seeds 777 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr3 --seeds 42 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr3 --seeds 123 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr3 --seeds 777 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr10 --seeds 42 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr10 --seeds 123 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv_local_64 --tag rr10 --seeds 777 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr0.3 --seeds 42 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr0.3 --seeds 123 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr0.3 --seeds 777 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr1 --seeds 42 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr1 --seeds 123 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr1 --seeds 777 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr3 --seeds 42 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr3 --seeds 123 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr3 --seeds 777 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr10 --seeds 42 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr10 --seeds 123 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch conv2_local --tag rr10 --seeds 777 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr0.3 --seeds 42 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr0.3 --seeds 123 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr0.3 --seeds 777 --epochs 50 --rate-reg 0.3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr1 --seeds 42 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr1 --seeds 123 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr1 --seeds 777 --epochs 50 --rate-reg 1
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr3 --seeds 42 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr3 --seeds 123 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr3 --seeds 777 --epochs 50 --rate-reg 3
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr10 --seeds 42 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr10 --seeds 123 --epochs 50 --rate-reg 10
+python paper_experiments/exp7_sg/run_sg.py --protocol rev1 --skip-existing --experiment rev1_sg --dataset cifar --arch fc --tag rr10 --seeds 777 --epochs 50 --rate-reg 10

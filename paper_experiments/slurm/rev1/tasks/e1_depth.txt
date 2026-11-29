@@ -1,0 +1,65 @@
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_sim --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_sim --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_sim --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_sim --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_sim --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_seq --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_seq --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_seq --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_seq --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_s_seq --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_sim --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_sim --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_sim --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_sim --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_sim --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_seq --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_seq --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_seq --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_seq --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_fc_m_seq --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_sim --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_sim --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_sim --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_sim --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_sim --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_seq --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_seq --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_seq --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_seq --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_seq --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local3_seq --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local3_seq --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local3_seq --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local3_seq --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local3_seq --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_sim --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_sim --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_sim --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_sim --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_sim --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_seq --conditions baseline --seeds 42 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_seq --conditions baseline --seeds 123 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_seq --conditions baseline --seeds 777 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_seq --conditions baseline --seeds 1000 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset mnist --arch local2_conv_seq --conditions baseline --seeds 2025 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions baseline --seeds 42 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions baseline --seeds 123 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions baseline --seeds 777 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions baseline --seeds 1000 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions baseline --seeds 2025 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions hetero --seeds 42 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions hetero --seeds 123 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions hetero --seeds 777 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions hetero --seeds 1000 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_sim --conditions hetero --seeds 2025 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions baseline --seeds 42 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions baseline --seeds 123 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions baseline --seeds 777 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions baseline --seeds 1000 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions baseline --seeds 2025 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions hetero --seeds 42 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions hetero --seeds 123 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions hetero --seeds 777 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions hetero --seeds 1000 --batch_size 512 --epochs 50
+python paper_experiments/exp6_unified/run_unified.py --protocol rev1 --skip-existing --experiment rev1_stdp --dataset cifar --arch local2_conv_w_seq --conditions hetero --seeds 2025 --batch_size 512 --epochs 50

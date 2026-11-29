@@ -1,0 +1,8 @@
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv --condition baseline --dataset cifar --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv --condition naive --dataset cifar --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv_local --condition baseline --dataset cifar --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv_local --condition naive --dataset cifar --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv --condition baseline --dataset mnist --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv --condition naive --dataset mnist --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv_local --condition baseline --dataset mnist --seed 42
+python paper_experiments/exp9_activity_collapse/run_collapse.py --arch conv_local --condition naive --dataset mnist --seed 42
