@@ -53,7 +53,7 @@ def design():
             ax.text(x2, y + h - 0.05 - i * L, ln, ha='left', va='top', fontsize=6.3, color=INK)
 
     blk(0.00, 0.625, 0.30, 0.235, '1  Data', ['Static images, Poisson code, T = 10:', '   MNIST, CIFAR-10',
-        'Event streams, native frames, T = 20:', '   N-MNIST, CIFAR10-DVS', 'N-MNIST controls without temporal',
+        'Event streams, native frames,', '   T = 20: N-MNIST, CIFAR10-DVS', 'N-MNIST controls without temporal',
         'order: shuffled time bins; rate frames'], C_REF)
     blk(0.33, 0.625, 0.67, 0.235, '2  Architectures (Section 3.2)',
         ['FC-400: one fully-connected layer', 'Conv1-64, Conv2-256: global convolution', 'Local-64/128/256: per-location convolution',
@@ -67,7 +67,7 @@ def design():
          '   bcm; 4 factorial combinations', 'controls: frozen random weights; R-STDP with', '   shuffled, constant or flipped reward'], C_STDP)
     blk(0.515, 0.29, 0.485, 0.305, '3b  Surrogate gradient and controls',
         ['end-to-end SG (ATan surrogate, BPTT, Adam)', 'SG with the STDP k-winner-take-all (k = M/10)',
-         'SG with a firing-rate penalty (Appendix A)', 'supervised layer-local rule: own loss per layer,',
+         'SG with a firing-rate penalty (Section 4.7)', 'supervised layer-local rule: own loss per layer,',
          '   no gradient between layers', 'hybrid: frozen Local-64 STDP layer + SG layer',
          'batch size: each rule at its own and at the', "   other rule's (control)"], C_SG)
     blk(0.00, 0.00, 0.485, 0.26, '4  Shared frozen readout (Section 3.6)',
@@ -105,7 +105,7 @@ def architectures():
         ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')
     # (a) FC-400
     ax = axs[0]
-    ax.text(0.0, 1.0, '(a) FC-400', fontsize=7.5, fontweight='bold', va='top')
+    ax.text(0.0, 1.0, '(a)', fontsize=8.5, fontweight='bold', va='top')
     for k in range(7):
         ax.add_patch(plt.Circle((0.18, 0.17 + k * 0.08), 0.035, fc='white', ec=C_REF, lw=0.8))
     for k in range(5):
@@ -114,11 +114,10 @@ def architectures():
             ax.plot([0.215, 0.68], [0.17 + kk * 0.08, 0.25 + k * 0.08], color='#cfcfcf', lw=0.3, zorder=0)
     ax.text(0.18, 0.04, 'flattened\ninput spikes', ha='center', fontsize=5.8)
     ax.text(0.72, 0.12, '$M=400$\nLIF', ha='center', fontsize=6.0)
-    ax.text(0.5, 0.79, 'lateral inhibition:\nonly the top $k=M/10$\nfire at each step', ha='center', fontsize=5.8, color=SUB)
 
     # (b) forward ordering
     ax = axs[1]
-    ax.text(0.0, 1.0, '(b) Forward ordering (F1), Eqs. (1) and (2)', fontsize=7.5, fontweight='bold', va='top')
+    ax.text(0.0, 1.0, '(b)', fontsize=8.5, fontweight='bold', va='top')
     s_ = 0.032
 
     def chip(x, y, t, col):
@@ -126,16 +125,14 @@ def architectures():
                 bbox=dict(fc=LIGHT.get(col, 'white') if col != 'w' else 'white', ec=SUB if col == 'w' else col,
                           lw=0.6, boxstyle='round,pad=0.3'))
     for row, (yy, title, steps) in enumerate([
-            (0.50, 'global convolution (Conv): drive averaged, then one LIF;\n'
-                   'one spike vector per image = dense layer on $\\bar p$',
+            (0.50, 'global (Conv)',
              [('mean\nover $\\ell$', 'w'), ('LIF', C_STDP), ('$s_t\\in\\{0,1\\}^M$', None)]),
-            (0.07, 'per-location convolution (Local): LIF at every location,\n'
-                   'spikes averaged afterwards',
+            (0.07, 'per-location (Local)',
              [('LIF at\neach $\\ell$', C_STDP), ('mean\nover $\\ell$', 'w'), ('$\\bar s_t\\in[0,1]^M$', None)])]):
         grid(ax, 0.01, yy, 4, s_, '#888888')
         ax.add_patch(plt.Rectangle((0.01, yy + 2 * s_), 2 * s_, 2 * s_, fc='none', ec=INK, lw=1.0))
         ax.text(0.01, yy - 0.045, 'patches $p_{t,\\ell}$', fontsize=5.8)
-        ax.text(0.5, yy + 0.33, title, ha='center', va='top', fontsize=6.0, color=INK, linespacing=1.15)
+        ax.text(0.5, yy + 0.24, title, ha='center', va='top', fontsize=7.0, color=INK, fontweight='bold')
         ax.text(0.245, yy + 0.115, '$u_{t,\\ell}=W^{\\top}p_{t,\\ell}$', ha='center', fontsize=6.0)
         arrow(ax, (0.15, yy + 0.065), (0.33, yy + 0.065))
         xs = [0.42, 0.62, 0.86]
@@ -146,17 +143,17 @@ def architectures():
                 chip(x, yy + 0.065, t, col)
             if i < 2:
                 arrow(ax, (x + 0.07, yy + 0.065), (xs[i + 1] - (0.07 if i == 0 else 0.11), yy + 0.065))
-    ax.text(0.5, -0.03, '$5\\times5$ kernel, stride 2, padding 2; the same weights $W$ ($M$ filters) in both',
-            ha='center', fontsize=5.7, color=SUB)
 
     # (c) update and gate
     ax = axs[2]
-    ax.text(0.0, 1.0, '(c) Update (F2) and gate (F3)', fontsize=7.5, fontweight='bold', va='top')
+    ax.text(0.0, 1.0, '(c)', fontsize=8.5, fontweight='bold', va='top')
     ax.text(0.0, 0.86, 'F2 averaged: $\\Delta W\\propto\\bar p\\otimes\\bar s$', fontsize=6.1)
     ax.text(0.0, 0.78, 'F2 per-location: $\\Delta W\\propto\\frac{1}{L}\\sum_{\\ell}p_{\\ell}\\otimes s_{\\ell}$', fontsize=6.1)
     ax.text(0.0, 0.69, 'F3: potentiate only the $k$ neurons', fontsize=6.1)
     ax.text(0.0, 0.64, '      with the largest post-trace', fontsize=6.1)
-    rows = [('Conv1-64', 'glob.', 'avg.', 'on'), ('Local-64-avgupdate', 'loc.', 'avg.', 'off'),
+    # the six cells of the decomposition table; "with nowta" = the row above with the learning-side gate removed
+    rows = [('Conv1-64', 'glob.', 'avg.', 'on'), ('    with nowta', 'glob.', 'avg.', 'off'),
+            ('Local-64-avgupdate', 'loc.', 'avg.', 'on'), ('    with nowta', 'loc.', 'avg.', 'off'),
             ('Local-64-wta', 'loc.', 'loc.', 'on'), ('Local-64', 'loc.', 'loc.', 'off')]
     xs = [0.0, 0.62, 0.77, 0.91]
     for x, h in zip(xs, ['configuration', 'F1', 'F2', 'F3']):
@@ -165,8 +162,6 @@ def architectures():
     for i, r in enumerate(rows):
         for x, v in zip(xs, r):
             ax.text(x, 0.45 - i * 0.07, v, fontsize=5.9)
-    ax.text(0.0, 0.10, 'Global forward + per-location update\nequals the averaged update (no location\n'
-            'index): six distinct cells of 2x2x2.', fontsize=5.7, color=SUB)
     for e in ('pdf', 'png'):
         fig.savefig(os.path.join(OUT, f'rev1_architectures.{e}'), bbox_inches='tight')
     plt.close(fig)

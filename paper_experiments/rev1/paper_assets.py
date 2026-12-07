@@ -664,7 +664,8 @@ def t_sparsity(D, N):
             rows.append(' & '.join(r))
     cap = ('Sparsity and synaptic operations. Accuracy, firing rate of the representation layer, and the '
            'network-level synaptic-operation count relative to STDP (Eq.~\\ref{eq:sop}), for STDP, SG, and SG with '
-           'the forward $k$-winner-take-all of STDP ($k=M/10$; $M/4$ in the first of two layers). Five seeds.')
+           'the forward $k$-winner-take-all of STDP ($k=M/10$; $M/4$ in the first of two layers). In the two-layer '
+           'STDP model the top layer uses $k=25$ of its 128 filters, hence rates above 10\\%. Five seeds.')
     return tab('tab:sparsity', cap, 'l l c c c c c c c c',
                'Data & Arch & \\multicolumn{2}{c}{STDP} & \\multicolumn{3}{c}{SG} & \\multicolumn{3}{c}{SG with $k$-WTA} \\\\\n'
                ' & & acc. & rate & acc. & rate & SOP & acc. & rate & SOP', rows, fit=True)
@@ -675,8 +676,8 @@ def setup_mpl():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    plt.rcParams.update({'font.size': 8, 'axes.titlesize': 8.5, 'axes.labelsize': 8, 'xtick.labelsize': 7,
-                         'ytick.labelsize': 7, 'legend.fontsize': 7, 'axes.spines.top': False,
+    plt.rcParams.update({'font.size': 9, 'axes.titlesize': 10, 'axes.labelsize': 9, 'xtick.labelsize': 8,
+                         'ytick.labelsize': 8, 'legend.fontsize': 8, 'axes.spines.top': False,
                          'axes.spines.right': False, 'axes.edgecolor': INK2, 'axes.labelcolor': INK,
                          'xtick.color': INK2, 'ytick.color': INK2, 'text.color': INK,
                          'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': 0.5,
@@ -690,28 +691,30 @@ def save(fig, name):
         fig.savefig(os.path.join(FIG, f'{name}.{ext}'), bbox_inches='tight')
 
 
+def panel(ax, i):
+    """Panel letter (a), (b), ... in the top-left corner; everything else goes in the caption."""
+    ax.set_title(f'({"abcdefgh"[i]})', loc='left', fontweight='bold')
+
+
 def err(x):
     return 1.96 * sd(x) / np.sqrt(len(x)) if len(x) > 1 else 0
 
 
 def f_decomp(D, plt):
     """fig:localglobal - six cells per dataset, random-weight reference as a dashed line."""
-    fig, axs = plt.subplots(1, 4, figsize=(9.2, 2.4), sharey=False)
+    fig, axs = plt.subplots(1, 4, figsize=(9.2, 2.6), sharey=False)
     labels = ['G\nA\non', 'G\nA\noff', 'L\nA\non', 'L\nA\noff', 'L\nL\non', 'L\nL\noff']
-    for ax, (d, src) in zip(axs, [('cifar', D.stdp), ('mnist', D.stdp), ('nmnist', D.stdp), ('cifar10dvs', D.ev)]):
+    for i, (ax, (d, src)) in enumerate(zip(axs, [('cifar', D.stdp), ('mnist', D.stdp), ('nmnist', D.stdp), ('cifar10dvs', D.ev)])):
         v = [src.get((d, c[3], c[4]), []) for c in CELL]
         col = [C_REF, C_REF, C_3, C_3, C_STDP, C_STDP]
         ax.bar(range(6), [mean(x) for x in v], yerr=[err(x) for x in v], color=col, width=0.72,
                edgecolor='white', linewidth=1, error_kw=dict(lw=0.8, capsize=0, ecolor=INK))
         r = mean(src.get((d, 'conv_local', 'random'), []))
         ax.axhline(r, color=INK2, lw=1, ls='--', label='frozen random weights')
-        ax.set_xticks(range(6)); ax.set_xticklabels(labels, fontsize=6.5)
-        ax.set_title(DSN[d]); ax.set_ylim(0, max(mean(x) for x in v + [[r]]) * 1.15)
+        ax.set_xticks(range(6)); ax.set_xticklabels(labels, fontsize=8)
+        panel(ax, i); ax.set_ylim(0, max(mean(x) for x in v + [[r]]) * 1.15)
         ax.grid(axis='x', visible=False)
     axs[0].set_ylabel('Readout accuracy (%)')
-    axs[0].legend(frameon=False, loc='upper left', fontsize=6.3)
-    fig.text(0.5, -0.1, 'F1 forward (G = global, L = per-location) / F2 update (A = averaged, L = per-location) / F3 learning-side WTA',
-             ha='center', fontsize=6.8, color=INK2)
     save(fig, 'rev1_decomposition'); plt.close(fig)
 
 
@@ -729,13 +732,12 @@ def f_allmech(D, plt):
                 fmt='none', ecolor=INK, lw=0.8)
     ax.axvline(0, color=INK, lw=0.8)
     r = mean(D.stdp[(d, a, 'random')]) - mean(b)
-    ax.axvline(r, color=INK2, lw=1, ls='--'); ax.text(r + 0.3, -0.6, 'random weights', fontsize=6.3, color=INK2, ha='left', va='center')
-    ax.set_yticks(y); ax.set_yticklabels(conds, fontsize=6.5)
+    ax.axvline(r, color=INK2, lw=1, ls='--')
+    ax.set_yticks(y); ax.set_yticklabels(conds, fontsize=8)
     ax.set_xlabel('$\\Delta$ accuracy vs. baseline (pp)')
-    ax.set_title(f'Local-64, CIFAR-10 (baseline {mean(b):.1f}%)')
     ax.grid(axis='y', visible=False)
     from matplotlib.patches import Patch
-    ax.set_ylim(-1.2, len(conds) - 0.4)
+    ax.set_ylim(-0.7, len(conds) - 0.4)
     ax.legend(handles=[Patch(color=C_SG, label='removal (subtractive)'), Patch(color=C_STDP, label='addition (additive)')],
               loc='center left', frameon=False)
     save(fig, 'rev1_allmech_local64_cifar'); plt.close(fig)
@@ -761,16 +763,14 @@ def f_repair(D, plt, N):
     fig, ax = plt.subplots(figsize=(3.4, 2.9))
     lim = [min(x.min(), lvl.min()) - 2, max(x.max(), lvl.max()) + 2]
     ax.plot(lim, lim, color=INK2, lw=0.8, ls='--')
-    ax.text(-28, -40, 'no gain over baseline', fontsize=6.3, color=INK2, ha='left')
     ax.axhline(0, color=INK, lw=0.6); ax.axvline(0, color=INK, lw=0.6)
-    ax.text(lim[0] + 1, -1.2, 'random-weight level', fontsize=6.3, color=INK2, ha='left', va='top')
     mk = {'cifar': 'o', 'mnist': 's', 'nmnist': '^'}
     for d, cc in zip(DS, [C_STDP, C_SG, C_3]):
         sel = [i for i, p in enumerate(pts) if p[0] == d]
         ax.scatter(x[sel], lvl[sel], s=30, marker=mk[d], color=cc, edgecolor='white', linewidth=0.8, label=DSN[d], zorder=3)
-    ax.set_xlabel('Baseline STDP $-$ random weights (pp)')
-    ax.set_ylabel('Best mechanism $-$ random weights (pp)')
-    ax.legend(frameon=False, fontsize=6.5, loc='lower right')
+    ax.set_xlabel('Baseline STDP $-$ random (pp)')
+    ax.set_ylabel('Best mechanism $-$ random (pp)')
+    ax.legend(frameon=False, loc='lower right')
     save(fig, 'rev1_repair'); plt.close(fig)
 
 
@@ -787,7 +787,7 @@ def f_reward(D, plt):
                     fmt='none', ecolor=INK, lw=0.7)
     ax.axhline(0, color=INK, lw=0.6)
     ax.set_xticks(range(len(REWARD_PANELS)))
-    ax.set_xticklabels([f'{DSN[d]}\n{ARCHN[a]}' for d, a in REWARD_PANELS], fontsize=6.5)
+    ax.set_xticklabels([f'{DSN[d]}\n{ARCHN[a]}' for d, a in REWARD_PANELS], fontsize=8)
     ax.set_ylabel('R-STDP gain over baseline (pp)'); ax.grid(axis='x', visible=False)
     ax.legend(frameon=False, ncol=3, loc='upper left')
     save(fig, 'rev1_reward_controls'); plt.close(fig)
@@ -819,9 +819,9 @@ def f_ladder(D, plt):
 
 def f_energy(D, plt):
     """fig:energy replacement - accuracy against network SOP per sample, CIFAR-10 and MNIST."""
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6))
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.8))
     mk = {'fc': 'o', 'conv_local_64': 's', 'conv_local_128': 'D', 'conv2_local': '^'}
-    for ax, d in zip(axs, ['cifar', 'mnist']):
+    for i, (ax, d) in enumerate(zip(axs, ['cifar', 'mnist'])):
         for sa, ta, name in SG_TWIN:
             pts = [('STDP', D.stdp_r.get((d, ta, 'baseline'), []), D.stdp.get((d, ta, 'baseline'), []), C_STDP),
                    ('SG', D.sg_r.get((d, sa, 'plain'), []), D.sg.get((d, sa, 'plain'), []), C_SG),
@@ -831,20 +831,21 @@ def f_energy(D, plt):
                 s = sop_of(rr)
                 if s:
                     xy.append((s['total'], mean(acc_)))
-                    ax.scatter(s['total'], mean(acc_), color=cc, marker=mk[sa], s=30, edgecolor='white', linewidth=0.8, zorder=3)
-            ax.annotate(name, xy[0], xytext=(4, -9), textcoords='offset points', fontsize=6, color=INK2)
-        ax.set_xscale('log'); ax.set_title(DSN[d]); ax.set_xlabel('Synaptic operations per sample (network)')
+                    ax.scatter(s['total'], mean(acc_), color=cc, marker=mk[sa], s=36, edgecolor='white', linewidth=0.8, zorder=3)
+        ax.set_xscale('log'); panel(ax, i); ax.set_xlabel('Synaptic operations per sample (network)')
     axs[0].set_ylabel('Readout accuracy (%)')
     from matplotlib.lines import Line2D
     axs[1].legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l) for c, l in
-                           [(C_STDP, 'STDP'), (C_SG, 'SG'), (C_3, 'SG with $k$-WTA')]], frameon=False, loc='lower right')
+                           [(C_STDP, 'STDP'), (C_SG, 'SG'), (C_3, 'SG with $k$-WTA')]] +
+                          [Line2D([], [], marker=mk[sa], ls='', color=INK2, label=name) for sa, ta, name in SG_TWIN],
+                  frameon=False, loc='center left', bbox_to_anchor=(1.02, 0.5))
     save(fig, 'rev1_energy'); plt.close(fig)
 
 
 def f_convergence(D, plt):
     """Learning curves (supplement): readout accuracy against epoch, STDP and SG."""
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.2))
-    for ax, d in zip(axs, DS):
+    for i, (ax, d) in enumerate(zip(axs, DS)):
         for rr, key, col, lab in [(D.stdp_r.get((d, 'conv_local', 'baseline'), []), 'test_acc', C_STDP, 'STDP Local-64'),
                                   (D.sg_r.get((d, 'conv_local_64', 'plain'), []), 'test_acc_repr', C_SG, 'SG Local-64'),
                                   (D.sg_r.get((d, 'conv2_local', 'plain'), []), 'test_acc_repr', C_3, 'SG two-layer')]:
@@ -857,9 +858,10 @@ def f_convergence(D, plt):
             if cur:
                 ep = sorted(cur)
                 ax.plot(ep, [mean(cur[e]) for e in ep], color=col, lw=2, marker='o', ms=3, label=lab)
-        ax.set_title(DSN[d]); ax.set_xlabel('Epoch')
+        panel(ax, i); ax.set_xlabel('Epoch'); ax.set_xticks([10, 20, 30, 40, 50])
     axs[0].set_ylabel('Readout accuracy (%)')
-    axs[0].legend(frameon=False, fontsize=6.3)
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.06))
     save(fig, 'rev1_convergence'); plt.close(fig)
 
 

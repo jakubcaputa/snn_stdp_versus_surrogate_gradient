@@ -329,11 +329,6 @@ def panel_c(ax, energy):
     ax.set_axisbelow(True)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.text(0.03, 0.96, "CIFAR-10", transform=ax.transAxes, fontsize=6.5,
-            va="top", color=SUB, fontweight="bold")
-    ax.text(0.55, 0.985, "at matched width: similar network cost,\n3-4$\\times$ sparser STDP output",
-            transform=ax.transAxes, fontsize=6.0, ha="center", va="top",
-            color=SUB)
 
 
 def panel_d(ax, ladder):
@@ -343,7 +338,8 @@ def panel_d(ax, ladder):
     for y, (label, acc, sop, kind) in zip(ys, ladder):
         ax.barh(y, acc, height=0.62, color=style[kind], edgecolor="white",
                 linewidth=0.6, zorder=3)
-        ax.text(acc + 0.8, y, f"{acc:.1f}", va="center", fontsize=6.3, color=INK)
+        ax.text(acc + 0.8, y, f"{acc:.1f}", va="center", fontsize=6.3, color=INK,
+                bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"), zorder=5)
         if not np.isnan(sop):
             ax.text(1.2, y, f"{sop/1e6:.0f}M SOPs", va="center", fontsize=5.9,
                     color="white", zorder=4)
@@ -360,11 +356,7 @@ def panel_d(ax, ladder):
     # the depth ceiling the hybrid repairs
     stdp_best = max(r[1] for r in ladder if r[3] == "stdp")
     ax.axvline(stdp_best, color="#8a8a8a", ls=(0, (3, 2)), lw=0.7, zorder=2)
-    ax.text(stdp_best + 0.8, len(ladder) - 0.35, "depth ceiling\nof pure STDP",
-            fontsize=5.9, color=SUB, va="center", ha="left")
     ax.set_ylim(-0.7, len(ladder) - 0.1)
-    ax.text(0.97, 0.04, "CIFAR-10", transform=ax.transAxes, fontsize=6.5,
-            ha="right", va="bottom", color=SUB, fontweight="bold")
 
 
 # ===========================================================================
